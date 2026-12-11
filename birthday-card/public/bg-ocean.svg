@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="oceanBg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#020817" />
+      <stop offset="48%" stop-color="#071936" />
+      <stop offset="100%" stop-color="#030d1f" />
+    </linearGradient>
+    <radialGradient id="aurora1" cx="0.25" cy="0.2" r="0.45">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#030d1f" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="aurora2" cx="0.8" cy="0.72" r="0.48">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.26" />
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#030d1f" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orbCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.55" />
+      <stop offset="65%" stop-color="#0ea5e9" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1600" fill="url(#oceanBg)" />
+  <rect width="900" height="1600" fill="url(#aurora1)" />
+  <rect width="900" height="1600" fill="url(#aurora2)" />
+  <path d="M0 1280 Q240 1210 480 1285 T900 1265 L900 1600 L0 1600 Z" fill="#0ea5e9" opacity="0.08" />
+  <path d="M0 1380 Q260 1320 540 1390 T900 1360 L900 1600 L0 1600 Z" fill="#38bdf8" opacity="0.09" />
+  <circle cx="160" cy="240" r="85" fill="url(#orbCyan)" />
+  <circle cx="740" cy="380" r="70" fill="url(#orbCyan)" opacity="0.7" />
+  <circle cx="690" cy="1190" r="95" fill="url(#orbCyan)" opacity="0.6" />
+  <g fill="#e0f2fe">
+    <circle cx="120" cy="120" r="2.2" opacity="0.9" />
+    <circle cx="340" cy="180" r="1.6" opacity="0.75" />
+    <circle cx="560" cy="110" r="2.3" opacity="0.85" />
+    <circle cx="790" cy="160" r="2.0" opacity="0.8" />
+    <circle cx="110" cy="680" r="1.8" opacity="0.7" />
+    <circle cx="815" cy="790" r="2.4" opacity="0.8" />
+    <circle cx="190" cy="1120" r="2.1" opacity="0.75" />
+    <circle cx="740" cy="1440" r="2.2" opacity="0.85" />
+  </g>
+</svg>

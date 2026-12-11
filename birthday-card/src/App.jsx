@@ -1,122 +1,115 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useMemo, useRef, useState } from "react";
+import CardCreator from "./components/CardCreator.jsx";
+import { BirthdayAudioController } from "./lib/audio.js";
+import CardPage from "./pages/CardPage.jsx";
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function extractRouteSlug(pathname) {
+  const trimmed = (pathname || "/").replace(/^\/+|\/+$/g, "");
+  if (!trimmed || trimmed === "create" || trimmed === "index.html") {
+    return null;
+  }
+  const firstSegment = trimmed.split("/")[0].toLowerCase();
+  return firstSegment || null;
 }
 
-export default App
+export default function App() {
+  const audioElRef = useRef(null);
+  const controllerRef = useRef(null);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+
+  const slug = useMemo(() => extractRouteSlug(window.location.pathname), []);
+
+  useEffect(() => {
+    const controller = new BirthdayAudioController(audioElRef.current);
+    controllerRef.current = controller;
+
+    // Try immediate autoplay; if browser blocks before first gesture, start on first tap/click/key
+    controller.tryAutoPlayOnLoad().then((started) => {
+      if (started) setIsMusicPlaying(true);
+    });
+
+    const unlockAudioOnFirstGesture = () => {
+      if (!controller.userMuted && !controller.isPlaying) {
+        const started = controller.ensureContext();
+        setIsMusicPlaying(Boolean(started));
+      }
+      if (controller.isPlaying || controller.userMuted) {
+        window.removeEventListener("pointerdown", unlockAudioOnFirstGesture);
+        window.removeEventListener("keydown", unlockAudioOnFirstGesture);
+      }
+    };
+
+    window.addEventListener("pointerdown", unlockAudioOnFirstGesture, {
+      passive: true,
+    });
+    window.addEventListener("keydown", unlockAudioOnFirstGesture, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("pointerdown", unlockAudioOnFirstGesture);
+      window.removeEventListener("keydown", unlockAudioOnFirstGesture);
+      controller.destroy();
+    };
+  }, []);
+
+  const ensureAudioContext = () => {
+    const ctrl = controllerRef.current;
+    if (!ctrl || ctrl.userMuted) return;
+    if (!ctrl.isPlaying) {
+      const started = ctrl.ensureContext();
+      setIsMusicPlaying(Boolean(started));
+    }
+  };
+
+  const toggleAudio = (e) => {
+    e?.stopPropagation();
+    const ctrl = controllerRef.current;
+    if (!ctrl) return;
+    const playing = ctrl.toggle();
+    setIsMusicPlaying(Boolean(playing));
+  };
+
+  return (
+    <div
+      className="relative min-h-screen"
+      onClick={ensureAudioContext}
+      onTouchStart={ensureAudioContext}
+    >
+      {/* Floating Music Toggle visible on both Creator/Preview and Cards */}
+      <button
+        type="button"
+        onClick={toggleAudio}
+        aria-label={isMusicPlaying ? "Pause background music" : "Play background music"}
+        title={isMusicPlaying ? "Mute / Pause Music" : "Play Birthday Music"}
+        className="fixed top-4 right-4 z-50 bg-black/75 border border-white/25 text-white px-3 py-2.5 rounded-full backdrop-blur-md shadow-2xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] cursor-pointer"
+      >
+        <i
+          className={`fas ${
+            isMusicPlaying ? "fa-volume-high text-rose-400" : "fa-volume-xmark text-slate-300"
+          } text-sm`}
+        ></i>
+        <span className="hidden sm:inline text-[11px] font-medium">
+          {isMusicPlaying ? "Music On" : "Music Off"}
+        </span>
+      </button>
+
+      <audio ref={audioElRef} loop preload="auto">
+        <source src="/music.aac" type="audio/aac" />
+        <source
+          src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3"
+          type="audio/mpeg"
+        />
+      </audio>
+
+      {slug ? (
+        <CardPage slug={slug} onEnsureAudio={ensureAudioContext} />
+      ) : (
+        <CardCreator
+          isMusicPlaying={isMusicPlaying}
+          onToggleAudio={toggleAudio}
+        />
+      )}
+    </div>
+  );
+}
