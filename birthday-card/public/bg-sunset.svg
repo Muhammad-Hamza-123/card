@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sunsetBg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#14070b" />
+      <stop offset="50%" stop-color="#2a0d16" />
+      <stop offset="100%" stop-color="#180a08" />
+    </linearGradient>
+    <radialGradient id="sunGlow1" cx="0.75" cy="0.22" r="0.46">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#14070b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="sunGlow2" cx="0.22" cy="0.78" r="0.5">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#14070b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ember" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fed7aa" stop-opacity="0.6" />
+      <stop offset="65%" stop-color="#fb923c" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1600" fill="url(#sunsetBg)" />
+  <rect width="900" height="1600" fill="url(#sunGlow1)" />
+  <rect width="900" height="1600" fill="url(#sunGlow2)" />
+  <circle cx="710" cy="280" r="105" fill="url(#ember)" />
+  <circle cx="170" cy="1260" r="110" fill="url(#ember)" opacity="0.75" />
+  <circle cx="130" cy="390" r="55" fill="url(#ember)" opacity="0.65" />
+  <circle cx="790" cy="980" r="65" fill="url(#ember)" opacity="0.65" />
+  <g fill="#ffedd5">
+    <circle cx="135" cy="135" r="2.1" opacity="0.85" />
+    <circle cx="420" cy="160" r="1.7" opacity="0.7" />
+    <circle cx="660" cy="120" r="2.3" opacity="0.9" />
+    <circle cx="820" cy="490" r="2.0" opacity="0.8" />
+    <circle cx="95" cy="820" r="2.2" opacity="0.75" />
+    <circle cx="760" cy="1390" r="2.4" opacity="0.85" />
+    <circle cx="290" cy="1460" r="1.9" opacity="0.75" />
+  </g>
+</svg>
